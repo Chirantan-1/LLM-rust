@@ -1,6 +1,6 @@
-####Completed step 1 of building an llm from scratch
+Completed step 1 of building an llm from scratch
 
-##1. Byte pair encoding
+1. Byte pair encoding
    - implemented bpe in rust, I've included a list of steps to implement it with some rough code in /bpe/bpe.txt.
    - Generated two sets of tokens of size 32768(**/bpe/32768.bin**) and 65536(**/bpe/655236.bin**)
    - Training code: **/bpe/bin/train.rs**
