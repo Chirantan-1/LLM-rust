@@ -6,7 +6,7 @@ pub struct Word(Vec<u32>, u32);
 const TOK: usize = 65536;
 
 fn main(){
-    let data: HashMap<String, u32> = serde_json::from_reader(BufReader::new(File::open("/home/chir123/words.json").unwrap())).unwrap();
+    let data: HashMap<String, u32> = serde_json::from_reader(BufReader::new(File::open("words.json").unwrap())).unwrap();
     
     println!("{}", 1);
     let mut tokv: Vec<Vec<u32>> = Vec::new();
