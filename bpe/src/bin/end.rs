@@ -1,4 +1,4 @@
-use std::{collections::HashMap, env, fs::{self, File}, io::{BufReader, BufWriter}};
+use std::{collections::HashMap, env, fs::{self, File}, io::BufReader};
 
 fn main(){
     let args: Vec<String> = env::args().collect();
@@ -8,7 +8,7 @@ fn main(){
     println!("{}", inpf);
     println!("{}", inpb);
     let bfile = File::open(inpb).unwrap();
-    let (tokv, tokh, tokd): (Vec<Vec<u32>>, HashMap<Vec<u32>, u32>, Vec<Vec<u32>>) = bincode::deserialize_from(BufReader::new(bfile)).unwrap();
+    let (_tokv, tokh, tokd): (Vec<Vec<u32>>, HashMap<Vec<u32>, u32>, Vec<Vec<u32>>) = bincode::deserialize_from(BufReader::new(bfile)).unwrap();
 
     let inp = fs::read_to_string(inpf).unwrap();
     
@@ -21,12 +21,12 @@ fn main(){
     println!();
     */
 
-    let e = enc(&inp, &tokv, &tokh);
+    let e = enc(&inp, &tokh);
     println!("{:?}", e);
     println!("{}", dec(&e, &tokd));
 }
 
-pub fn enc(x: &str, tv: &Vec<Vec<u32>>, th: &HashMap<Vec<u32>, u32>) -> Vec<u32>{
+pub fn enc(x: &str, th: &HashMap<Vec<u32>, u32>) -> Vec<u32>{
     let mut v: Vec<u32> = x.bytes().map(|i| i as u32).collect();
     loop{
         let mut bp: Option<(usize, u32)> = None;
