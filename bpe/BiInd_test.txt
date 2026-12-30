@@ -1,0 +1,55 @@
+pub struct BiInd<T> {
+    a: Vec<T>,
+    b: HashMap<T, usize>,
+}
+
+impl<T: Eq + Hash + Clone> BiInd<T>{
+    pub fn new() -> Self {
+        Self {
+            a: Vec::new(),
+            b: HashMap::new()
+        }
+    }
+    pub fn insert(&mut self, x: T) -> usize {
+        if let Some(&i) = self.b.get(&x){
+            return i
+        }
+        let i = self.a.len();
+        self.a.push(x.clone());
+        self.b.insert(x, i);
+        i
+    }
+
+    pub fn get_idx(&self, x: &T) -> Option<usize> {
+        self.b.get(x).copied()
+    }
+
+    pub fn get(&self, i: &usize) -> Option<&T> {
+        self.a.get(*i)
+    }
+
+    pub fn pop(&mut self) -> Option<T>{
+        let x = self.a.pop()?;
+        self.b.remove(&x);
+        Some(x)
+    }
+
+    pub fn remove(&mut self, x: &T) -> Option<usize>{
+        let i = self.b.remove(x)?;
+        self.a.swap_remove(i);
+
+        if let Some(y) = self.a.get(i){
+            self.b.insert(y.clone(), i);
+        }
+
+        Some(i)
+    }
+
+    pub fn get_a(&self) -> Vec<T> {
+        self.a.clone()
+    }
+
+    pub fn get_b(&self) -> HashMap<T, usize> {
+        self.b.clone()
+    }
+}

@@ -1,0 +1,84 @@
+BPE train:-
+
+1. 4 data structs:
+	a. Tokens (token -><- id) (vec![x, y, z], HashMap{x: 0, y: 1, z: 2}
+	b. word list (word -> no.) (Vec<word>, word{l[u32], n: u64})
+	c. Pair list ((id, id) -> no.) (Hashmap<(u32, u32), u64>)
+	d. Pair-word ((id, id) -> set(word_ids)) (HashMap<(u32, u32), HashSet<usize>>)
+	e. Heap (no., id, id) (BinaryHeap<(u64, u32, u32)>)
+	
+2. create token:
+	- all 8 bit no.
+	
+3. create word list:
+	- string -> [tokens]
+	- Word {[tokens], no.}
+	- vec![Word]
+	
+4. create Pair list + Pair-word:
+	- for i in range(len(word-list)) {
+			for (id, id), no. in word-list[i]{
+				Pair-list[(id, id)] += no.;
+				Pair-word[(id, id)].append(i);	
+			}
+	  }
+	  
+5. cteate Heap:
+	for i in Pair-list{
+		heap.push((no., id, id));
+	}
+	
+6. find most freq pair:
+	while let Some((n, a, b)) = heap.pop(){
+		if pair-list[(a, b)] == n{
+			break;
+		}
+	}
+	
+7. adding new token:
+	let i = token.len() as u32;
+	let mut x = token[a as usize]
+	x.extend(token[b as usize])
+	token.add(x: i)
+	
+8. get affected words:
+	let w = Pair-word.get(&(a, b)).cloned().unwrap_or_default();
+	
+9. for i in w{
+	let Word(l, n) = &mut words[i];
+    let mut p = l[0];
+	
+	a. sub word contrs:
+		for j in 1..l.len(){
+                let c = l[j];
+                *pl.entry((p, c)).or_insert(0) -= *n;
+                pw.entry((p, c)).or_default().remove(&i);
+                ched.insert((p, c));
+                p = c;
+            }
+	b. merge pairs:
+		let mut j = 1;
+		while j < l.len(){
+			let p = l[j-1];
+			let c = l[j];
+			if (p, c) == (p1, p2){
+				l[j-1] = tokh[&vec![p, c]];
+				l.remove(j);
+			}
+			else{
+				j += 1;
+			}
+		}
+	c. add back:
+		let Word(l, n) = &mut words[i];
+		p = l[0];
+		for j in 1..l.len(){
+			let c = l[j];
+			*pl.entry((p, c)).or_insert(0) += *n;
+			pw.entry((p, c)).or_default().insert(i);
+			ched.insert((p, c));
+			p = c;
+		}
+	}
+		
+	  
